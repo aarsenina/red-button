@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Кнопка квиза</title>
+
+    <!-- Google Fonts: фолбэки (Oswald для узких заголовков и Manrope для основного текста) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Подключение корпоративных шрифтов из папки ./fonts/ */
+        @font-face {
+            font-family: 'Oceanic Grotesk Condensed';
+            src: local('Oceanic Grotesk Condensed Medium'),
+                 local('OceanicGroteskCondensed-Medium'),
+                 url('./fonts/OceanicGroteskCondensed-Medium.woff2') format('woff2'),
+                 url('./fonts/OceanicGroteskCondensed-Medium.ttf') format('truetype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Oceanic Grotesk Condensed';
+            src: local('Oceanic Grotesk Condensed Bold'),
+                 local('OceanicGroteskCondensed-Bold'),
+                 url('./fonts/OceanicGroteskCondensed-Bold.woff2') format('woff2'),
+                 url('./fonts/OceanicGroteskCondensed-Bold.ttf') format('truetype');
+            font-weight: 700 900;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Factor A';
+            src: local('Factor A'),
+                 local('FactorA-Regular'),
+                 url('./fonts/FactorA-Regular.woff2') format('woff2'),
+                 url('./fonts/FactorA-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Factor A';
+            src: local('Factor A Medium'),
+                 local('FactorA-Medium'),
+                 url('./fonts/FactorA-Medium.woff2') format('woff2'),
+                 url('./fonts/FactorA-Medium.ttf') format('truetype');
+            font-weight: 500 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Factor A';
+            src: local('Factor A Bold'),
+                 local('FactorA-Bold'),
+                 url('./fonts/FactorA-Bold.woff2') format('woff2'),
+                 url('./fonts/FactorA-Bold.ttf') format('truetype');
+            font-weight: 700 800;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --bg-lilac: #DFD9FF;
+            --text-dark: #362F73;
+            --accent-purple: #6656F7;
+            --soft-purple: #ADA4FF;
+            --red-main: #FE5C57;
+            --red-highlight: #FF8A86;
+            --red-glow: #FFC5C3;
+            --red-base: #741E1B;
+            --yellow-main: #FFCF24;
+            --yellow-soft: #FFE16C;
+        }
+
+        html, body {
+            font-family: 'Factor A', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-lilac);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-heading {
+            font-family: 'Oceanic Grotesk Condensed', 'Oswald', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        /* Исключаем авто-зум на iOS при фокусе в поле ввода */
+        input[type="text"] {
+            font-size: 16px;
+        }
+
+        /* Темно-фиолетовая плашка для кобрендингового логотипа (контраст для белых логотипов) */
+        .brand-logo-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            background-color: #362F73;
+            border-radius: 999px;
+            padding: 10px 20px;
+            box-shadow: 0 8px 20px rgba(54, 47, 115, 0.22);
+        }
+
+        .brand-logo {
+            display: block;
+            max-width: 100%;
+            height: 24px;
+            width: auto;
+            object-fit: contain;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        @media (min-width: 640px) {
+            .brand-logo-pill {
+                padding: 12px 26px;
+            }
+            .brand-logo {
+                height: 30px;
+            }
+        }
+
+        /* 3D Аркадная красная кнопка */
+        .buzzer-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        /* Мягкое внешнее свечение и подставка */
+        .buzzer-ring {
+            position: relative;
+            width: 244px;
+            height: 244px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #CFC6FF 0%, #B8AEFF 100%);
+            box-shadow:
+                0 16px 36px rgba(54, 47, 115, 0.18),
+                inset 0 4px 8px rgba(255, 255, 255, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        @media (min-width: 640px) {
+            .buzzer-ring {
+                width: 288px;
+                height: 288px;
+                padding: 16px;
+            }
+        }
+
+        /* Неподвижная 3D-база кнопки */
+        .buzzer-base {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            background: var(--red-base);
+            box-shadow:
+                0 14px 28px rgba(116, 30, 27, 0.42),
+                0 0 0 4px rgba(255, 197, 195, 0.5);
+        }
+
+        /* Подвижная крышка кнопки */
+        .buzzer-btn {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+
+            background: radial-gradient(circle at 35% 28%, var(--red-highlight) 0%, var(--red-main) 58%, #E4423D 100%);
+            box-shadow:
+                0 14px 0 var(--red-base),
+                0 22px 32px rgba(116, 30, 27, 0.38),
+                inset 0 8px 14px rgba(255, 255, 255, 0.35),
+                inset 0 -8px 14px rgba(116, 30, 27, 0.28);
+
+            transform: translateY(-10px);
+            transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1),
+                        box-shadow 0.08s cubic-bezier(0.2, 0.8, 0.2, 1),
+                        filter 0.15s ease;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+        }
+
+        /* Блик на верхней части кнопки */
+        .buzzer-btn::before {
+            content: "";
+            position: absolute;
+            top: 10%;
+            left: 18%;
+            width: 64%;
+            height: 28%;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+        }
+
+        /* Состояние физического нажатия и кулдауна */
+        .buzzer-btn:not(:disabled):active,
+        .buzzer-btn.is-pressed {
+            transform: translateY(2px);
+            box-shadow:
+                0 2px 0 var(--red-base),
+                0 6px 14px rgba(116, 30, 27, 0.35),
+                inset 0 4px 12px rgba(116, 30, 27, 0.35);
+        }
+
+        .buzzer-btn.is-cooldown {
+            cursor: default;
+            background: radial-gradient(circle at 35% 28%, #FF9E9B 0%, #E5534E 60%, #C63B37 100%);
+        }
+
+        /* Волна-вспышка при нажатии */
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.85;
+            }
+            100% {
+                transform: scale(1.22);
+                opacity: 0;
+            }
+        }
+        .ripple-active {
+            animation: pulseRing 0.55s ease-out forwards;
+        }
+
+        /* Тряска карточки при ошибке */
+        @keyframes shakeCard {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shakeCard 0.35s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col justify-between relative selection:bg-[#6656F7] selection:text-white">
+
+    <!-- ВЕРХНИЙ ДЕКОРАТИВНЫЙ ПАТТЕРН: НЕРЕГУЛЯРНЫЙ РЯД ГРЕБНЕЙ (НАПРАВЛЕНЫ В ОДНУ СТОРОНУ) -->
+    <div class="w-full overflow-hidden leading-none pointer-events-none select-none z-0">
+        <svg class="w-full h-10 sm:h-14 block" viewBox="0 0 1200 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Задний слой гребней -->
+            <path d="M0,0 L1200,0 L1200,24 L1120,56 Q1106,61 1102,46 L1090,18 L995,62 Q982,68 978,52 L966,22 L880,50 Q868,55 864,41 L854,20 L755,64 Q742,70 738,54 L726,20 L635,52 Q623,57 619,43 L609,18 L505,63 Q492,69 488,53 L476,20 L385,50 Q373,55 369,41 L359,18 L255,62 Q242,68 238,52 L226,20 L135,54 Q123,59 119,45 L109,18 L22,56 Q10,61 6,46 L0,30 Z"
+                  fill="#6656F7" opacity="0.24"/>
+            <!-- Передний слой гребней -->
+            <path d="M0,0 L1200,0 L1200,16 L1145,42 Q1135,46 1131,34 L1122,12 L1035,48 Q1024,53 1020,40 L1010,14 L925,38 Q915,42 911,30 L902,12 L805,50 Q794,55 790,42 L780,14 L695,40 Q685,44 681,32 L672,12 L570,49 Q559,54 555,41 L545,14 L460,38 Q450,42 446,30 L437,12 L335,48 Q324,53 320,40 L310,14 L225,42 Q215,46 211,34 L202,12 L105,46 Q94,51 90,38 L80,14 L0,38 Z"
+                  fill="#ADA4FF" opacity="0.45"/>
+        </svg>
+    </div>
+
+    <!-- ОСНОВНОЙ ЦЕНТРАЛЬНЫЙ КОНТЕНТ -->
+    <main class="relative z-10 w-full max-w-md mx-auto px-4 py-2 sm:py-4 flex-grow flex flex-col items-center justify-center gap-4 sm:gap-6">
+
+        <!-- СВЯЗКА ЛОГОТИПОВ В ТЕМНО-ФИОЛЕТОВОЙ ПЛАШКЕ -->
+        <header class="w-full flex justify-center">
+            <div class="brand-logo-pill">
+                <img
+                    src="./logo.png?v=2"
+                    alt="Учи.ру × Тетрика × ЯКласс"
+                    class="brand-logo"
+                    onerror="this.closest('.brand-logo-pill').style.display='none'"
+                />
+            </div>
+        </header>
+
+        <!-- ВЕРХНЯЯ КАРТОЧКА: НАЗВАНИЕ КОМАНДЫ -->
+        <section id="teamCard" class="w-full bg-white rounded-[24px] p-5 shadow-[0_10px_30px_rgba(54,47,115,0.1)] border-2 border-transparent transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+                <label for="teamInput" class="font-heading text-xl sm:text-2xl font-bold uppercase tracking-wide text-[#362F73] leading-none">
+                    Название команды
+                </label>
+                <span id="teamLockBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FFE16C] text-[#362F73]">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+                    </svg>
+                    Команда зафиксирована
+                </span>
+            </div>
+
+            <div class="flex items-stretch gap-2">
+                <div class="relative flex-grow">
+                    <input
+                        id="teamInput"
+                        type="text"
+                        maxlength="50"
+                        autocomplete="off"
+                        placeholder="Введите название команды"
+                        class="w-full rounded-2xl border-2 border-[#DFD9FF] bg-[#F6F4FF] px-4 py-3 text-base font-bold text-[#362F73] placeholder-[#9A91CC] focus:outline-none focus:border-[#6656F7] focus:bg-white transition-colors"
+                    />
+                </div>
+                <button
+                    id="lockTeamBtn"
+                    type="button"
+                    class="flex-shrink-0 rounded-2xl bg-[#6656F7] hover:bg-[#5343E6] active:scale-95 text-white font-bold text-sm px-4 py-3 shadow-md shadow-[#6656F7]/30 transition-all cursor-pointer"
+                >
+                    Зафиксировать
+                </button>
+            </div>
+
+            <!-- Сообщение об ошибке валидации -->
+            <p id="teamError" class="hidden mt-2 text-xs font-bold text-[#FE5C57] flex items-center gap-1.5">
+                <span>●</span>
+                <span>Сначала введите название команды</span>
+            </p>
+        </section>
+
+        <!-- ЦЕНТРАЛЬНАЯ БОЛЬШАЯ КРАСНАЯ КНОПКА -->
+        <div class="buzzer-stage">
+            <!-- Кольцо вспышки при нажатии -->
+            <div id="buzzerRipple" class="pointer-events-none absolute inset-2 rounded-full border-4 border-[#FFC5C3] opacity-0"></div>
+
+            <div class="buzzer-ring">
+                <div class="buzzer-base">
+                    <button
+                        id="buzzerBtn"
+                        type="button"
+                        class="buzzer-btn"
+                        aria-label="Ответить"
+                    >
+                        <span id="buzzerMainText" class="font-heading font-bold uppercase tracking-wider text-4xl sm:text-5xl leading-none drop-shadow-[0_2px_4px_rgba(116,30,27,0.45)]">
+                            ОТВЕТИТЬ!
+                        </span>
+                        <span id="buzzerSubText" class="mt-1.5 text-xs sm:text-sm font-bold text-[#FFC5C3] uppercase tracking-widest">
+                            жми первым
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК СТАТУСА И СЧЕТЧИКА -->
+        <section class="w-full flex flex-col items-center gap-2.5 text-center">
+            <!-- Текущий статус -->
+            <div id="statusPill" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-white/90 border border-[#ADA4FF]/50 shadow-sm text-sm sm:text-base font-bold text-[#362F73] min-h-[44px] transition-all">
+                <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-[#6656F7] flex-shrink-0"></span>
+                <span id="statusText">Готова к нажатию</span>
+            </div>
+
+            <!-- Бейдж последнего нажатия и счетчика -->
+            <div id="statsBadge" class="hidden inline-flex flex-wrap items-center justify-center gap-1.5 px-4 py-1.5 rounded-full bg-[#362F73]/10 text-xs font-bold text-[#362F73]">
+                <span id="statsText">Последнее нажатие: — • Всего нажатий: 0</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- НИЖНИЙ ДЕКОРАТИВНЫЙ ПАТТЕРН: НЕРЕГУЛЯРНЫЙ РЯД ЧЕШУЕК (НАПРАВЛЕНЫ В ОДНУ СТОРОНУ) -->
+    <div class="w-full overflow-hidden leading-none pointer-events-none select-none z-0">
+        <svg class="w-full h-10 sm:h-14 block" viewBox="0 0 1200 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Задний слой чешуек -->
+            <path d="M0,70 L0,46 C24,10 82,8 96,44 C118,16 164,14 178,46 C206,6 276,6 292,44 C314,18 358,16 372,46 C400,8 468,8 484,44 C508,14 556,14 570,46 C600,6 672,6 688,44 C710,18 756,16 770,46 C798,8 868,8 884,44 C906,16 952,16 966,46 C996,6 1068,6 1084,44 C1108,16 1154,16 1168,46 C1182,24 1194,24 1200,38 L1200,70 Z"
+                  fill="#6656F7" opacity="0.25"/>
+            <!-- Передний слой чешуек -->
+            <path d="M0,70 L0,52 C18,22 68,20 80,50 C102,28 140,26 152,52 C178,18 238,18 252,50 C272,28 310,26 322,52 C348,20 408,20 422,50 C442,26 482,26 494,52 C520,18 582,18 596,50 C616,28 654,26 666,52 C692,20 752,20 766,50 C786,28 824,26 836,52 C862,18 922,18 936,50 C956,28 994,26 1006,52 C1032,20 1092,20 1106,50 C1126,26 1164,26 1176,52 C1186,34 1194,34 1200,44 L1200,70 Z"
+                  fill="#ADA4FF" opacity="0.45"/>
+        </svg>
+    </div>
+
+    <script>
+        /* =====================================================================
+           КОНФИГУРАЦИЯ И СОСТОЯНИЕ
+           ===================================================================== */
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxUEzAiGHMZpLPf2GXjNghyCT8tyiVfEWrbUbPYNMujR8y4OMQMMwKZaJRseiFU4abg/exec";
+        const STORAGE_KEY = "quiz_buzzer_v1_state";
+        const COOLDOWN_SECONDS = 3;
+
+        let state = {
+            team: "",
+            locked: false,
+            deviceId: "",
+            pressCount: 0,
+            lastTime: ""
+        };
+
+        let isCoolingDown = false;
+        let cooldownTimer = null;
+        let audioCtx = null;
+
+        // DOM-элементы
+        const teamCard = document.getElementById("teamCard");
+        const teamInput = document.getElementById("teamInput");
+        const lockTeamBtn = document.getElementById("lockTeamBtn");
+        const teamLockBadge = document.getElementById("teamLockBadge");
+        const teamError = document.getElementById("teamError");
+
+        const buzzerBtn = document.getElementById("buzzerBtn");
+        const buzzerMainText = document.getElementById("buzzerMainText");
+        const buzzerSubText = document.getElementById("buzzerSubText");
+        const buzzerRipple = document.getElementById("buzzerRipple");
+
+        const statusPill = document.getElementById("statusPill");
+        const statusDot = document.getElementById("statusDot");
+        const statusText = document.getElementById("statusText");
+        const statsBadge = document.getElementById("statsBadge");
+        const statsText = document.getElementById("statsText");
+
+        /* =====================================================================
+           СКРЫТЫЙ СБРОС ДЛЯ ТЕСТИРОВАНИЯ (?reset=1)
+           ===================================================================== */
+        function checkResetParam() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get("reset") === "1") {
+                    localStorage.removeItem(STORAGE_KEY);
+                    params.delete("reset");
+                    const cleanUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "") + window.location.hash;
+                    window.history.replaceState({}, document.title, cleanUrl);
+                }
+            } catch (e) {
+                // Игнорируем возможные ограничения history API
+            }
+        }
+
+        /* =====================================================================
+           РАБОТА С LOCALSTORAGE
+           ===================================================================== */
+        function generateDeviceId() {
+            return "dev_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 9);
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object") {
+                        state.team = typeof parsed.team === "string" ? parsed.team : "";
+                        state.locked = Boolean(parsed.locked && state.team.trim());
+                        state.deviceId = typeof parsed.deviceId === "string" ? parsed.deviceId : "";
+                        state.pressCount = Number.isFinite(parsed.pressCount) ? parsed.pressCount : 0;
+                        state.lastTime = typeof parsed.lastTime === "string" ? parsed.lastTime : "";
+                    }
+                }
+            } catch (e) {
+                // Игнорируем ошибки чтения
+            }
+
+            if (!state.deviceId) {
+                state.deviceId = generateDeviceId();
+                saveState();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                // Игнорируем ошибки записи
+            }
+        }
+
+        /* =====================================================================
+           СИНТЕЗ ЗВУКА КНОПКИ (WEB AUDIO API) И ВИБРАЦИЯ
+           ===================================================================== */
+        function playBuzzerSound() {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+
+                // Приятный двойной аркадный «дзынь»
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc1.type = "triangle";
+                osc2.type = "sine";
+
+                osc1.frequency.setValueAtTime(587.33, now);       // D5
+                osc1.frequency.setValueAtTime(880.0, now + 0.07); // A5
+
+                osc2.frequency.setValueAtTime(1174.66, now);       // D6
+                osc2.frequency.setValueAtTime(1760.0, now + 0.07); // A6
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(0.28, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + 0.3);
+                osc2.stop(now + 0.3);
+            } catch (e) {
+                // Если браузер заблокировал звук — продолжаем без него
+            }
+        }
+
+        function triggerHaptics() {
+            try {
+                if (navigator.vibrate) {
+                    navigator.vibrate(60);
+                }
+            } catch (e) {
+                // Вибрация не поддерживается
+            }
+        }
+
+        /* =====================================================================
+           ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
+           ===================================================================== */
+        function syncTeamUI() {
+            teamInput.value = state.team;
+
+            if (state.locked) {
+                teamInput.disabled = true;
+                teamInput.readOnly = true;
+                teamInput.classList.remove("bg-[#F6F4FF]", "border-[#DFD9FF]");
+                teamInput.classList.add("bg-[#DFD9FF]/50", "border-[#ADA4FF]", "text-[#362F73]", "cursor-not-allowed");
+
+                lockTeamBtn.classList.add("hidden");
+                teamLockBadge.classList.remove("hidden");
+                teamError.classList.add("hidden");
+                teamCard.classList.remove("border-[#FE5C57]");
+            } else {
+                teamInput.disabled = false;
+                teamInput.readOnly = false;
+                lockTeamBtn.classList.remove("hidden");
+                teamLockBadge.classList.add("hidden");
+            }
+        }
+
+        function syncStatsUI() {
+            if (state.pressCount > 0) {
+                statsBadge.classList.remove("hidden");
+                const timeLabel = state.lastTime || "—";
+                statsText.textContent = `Последнее нажатие: ${timeLabel} • Всего нажатий: ${state.pressCount}`;
+            } else {
+                statsBadge.classList.add("hidden");
+            }
+        }
+
+        function setStatus(type, message) {
+            statusText.textContent = message;
+            statusPill.className = "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl shadow-sm text-sm sm:text-base font-bold min-h-[44px] transition-all border";
+
+            if (type === "ready") {
+                statusPill.classList.add("bg-white/90", "border-[#ADA4FF]/50", "text-[#362F73]");
+                statusDot.className = "w-2.5 h-2.5 rounded-full bg-[#6656F7] flex-shrink-0";
+            } else if (type === "sending") {
+                statusPill.classList.add("bg-white", "border-[#6656F7]", "text-[#6656F7]");
+                statusDot.className = "w-2.5 h-2.5 rounded-full bg-[#6656F7] animate-ping flex-shrink-0";
+            } else if (type === "success") {
+                statusPill.classList.add("bg-[#FFE16C]", "border-[#FFCF24]", "text-[#362F73]");
+                statusDot.className = "w-2.5 h-2.5 rounded-full bg-[#362F73] flex-shrink-0";
+            } else if (type === "error") {
+                statusPill.classList.add("bg-[#FFC5C3]", "border-[#FE5C57]", "text-[#741E1B]");
+                statusDot.className = "w-2.5 h-2.5 rounded-full bg-[#741E1B] flex-shrink-0";
+            }
+        }
+
+        function showTeamError() {
+            teamError.classList.remove("hidden");
+            teamCard.classList.add("border-[#FE5C57]", "animate-shake");
+            setTimeout(() => teamCard.classList.remove("animate-shake"), 380);
+            teamInput.focus();
+        }
+
+        function lockTeamName() {
+            const cleanName = teamInput.value.trim();
+            if (!cleanName) {
+                showTeamError();
+                return false;
+            }
+            state.team = cleanName;
+            state.locked = true;
+            saveState();
+            syncTeamUI();
+            return true;
+        }
+
+        /* =====================================================================
+           ЛОГИКА КУЛДАУНА И ОТПРАВКИ СИГНАЛА
+           ===================================================================== */
+        function startCooldown() {
+            isCoolingDown = true;
+            buzzerBtn.disabled = true;
+            buzzerBtn.classList.add("is-pressed", "is-cooldown");
+
+            let remaining = COOLDOWN_SECONDS;
+            buzzerMainText.textContent = `ПРИНЯТО! (${remaining})`;
+            buzzerSubText.textContent = "подождите";
+
+            clearInterval(cooldownTimer);
+            cooldownTimer = setInterval(() => {
+                remaining -= 1;
+                if (remaining > 0) {
+                    buzzerMainText.textContent = `ПРИНЯТО! (${remaining})`;
+                } else {
+                    clearInterval(cooldownTimer);
+                    isCoolingDown = false;
+                    buzzerBtn.disabled = false;
+                    buzzerBtn.classList.remove("is-pressed", "is-cooldown");
+                    buzzerMainText.textContent = "ОТВЕТИТЬ!";
+                    buzzerSubText.textContent = "жми первым";
+                    setStatus("ready", "Готова к нажатию");
+                }
+            }, 1000);
+        }
+
+        function triggerRipple() {
+            buzzerRipple.classList.remove("ripple-active");
+            void buzzerRipple.offsetWidth; // перезапуск анимации
+            buzzerRipple.classList.add("ripple-active");
+        }
+
+        async function handleBuzzerPress() {
+            if (isCoolingDown) return;
+
+            // Если команда еще не зафиксирована — пробуем зафиксировать сейчас
+            if (!state.locked) {
+                const ok = lockTeamName();
+                if (!ok) return;
+            }
+
+            // Мгновенный отклик: звук, вибрация, волна, 3-секундный кулдаун
+            playBuzzerSound();
+            triggerHaptics();
+            triggerRipple();
+            startCooldown();
+            setStatus("sending", "Отправляем сигнал...");
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "text/plain;charset=utf-8"
+                    },
+                    body: JSON.stringify({
+                        team: state.team,
+                        deviceId: state.deviceId
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const rawText = await response.text();
+                const data = JSON.parse(rawText);
+
+                if (data && data.status === "ok") {
+                    const serverTime = data.time || "";
+                    state.pressCount += 1;
+                    state.lastTime = serverTime;
+                    saveState();
+                    syncStatsUI();
+                    setStatus("success", serverTime ? `Сигнал принят в ${serverTime}` : "Сигнал принят!");
+                } else {
+                    throw new Error((data && data.message) || "Ошибка сервера");
+                }
+            } catch (err) {
+                setStatus("error", "Нет связи с сервером. Попробуйте еще раз.");
+            }
+        }
+
+        /* =====================================================================
+           СОБЫТИЯ И ИНИЦИАЛИЗАЦИЯ
+           ===================================================================== */
+        teamInput.addEventListener("input", () => {
+            if (!state.locked) {
+                teamError.classList.add("hidden");
+                teamCard.classList.remove("border-[#FE5C57]");
+            }
+        });
+
+        teamInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !state.locked) {
+                e.preventDefault();
+                lockTeamName();
+            }
+        });
+
+        lockTeamBtn.addEventListener("click", () => {
+            if (!state.locked) {
+                lockTeamName();
+            }
+        });
+
+        buzzerBtn.addEventListener("click", handleBuzzerPress);
+
+        // Запуск
+        checkResetParam();
+        loadState();
+        syncTeamUI();
+        syncStatsUI();
+    </script>
+</body>
+</html>

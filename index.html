@@ -2,13 +2,13 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Кнопка квиза</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ФАБРИКА ЗВЕЗД — Тотализатор премии Учи.ру</title>
 
-    <!-- Google Fonts: фолбэки (Oswald для узких заголовков и Manrope для основного текста) -->
+    <!-- Плотные кириллические веб-шрифты Google Fonts как надежный фолбэк для iOS/Android -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@900&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -17,20 +17,14 @@
         /* Подключение корпоративных шрифтов из папки ./fonts/ */
         @font-face {
             font-family: 'Oceanic Grotesk Condensed';
-            src: local('Oceanic Grotesk Condensed Medium'),
-                 local('OceanicGroteskCondensed-Medium'),
-                 url('./fonts/OceanicGroteskCondensed-Medium.woff2') format('woff2'),
-                 url('./fonts/OceanicGroteskCondensed-Medium.ttf') format('truetype');
-            font-weight: 500;
-            font-style: normal;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Oceanic Grotesk Condensed';
-            src: local('Oceanic Grotesk Condensed Bold'),
+            src: local('Oceanic Grotesk Condensed'),
                  local('OceanicGroteskCondensed-Bold'),
+                 local('OceanicGroteskCondensed-Black'),
                  url('./fonts/OceanicGroteskCondensed-Bold.woff2') format('woff2'),
-                 url('./fonts/OceanicGroteskCondensed-Bold.ttf') format('truetype');
+                 url('./fonts/OceanicGroteskCondensed.woff2') format('woff2'),
+                 url('./fonts/OceanicGroteskCondensed.woff') format('woff'),
+                 url('./fonts/OceanicGroteskCondensed.ttf') format('truetype'),
+                 url('./fonts/OceanicGroteskCondensed.otf') format('opentype');
             font-weight: 700 900;
             font-style: normal;
             font-display: swap;
@@ -40,7 +34,9 @@
             src: local('Factor A'),
                  local('FactorA-Regular'),
                  url('./fonts/FactorA-Regular.woff2') format('woff2'),
-                 url('./fonts/FactorA-Regular.ttf') format('truetype');
+                 url('./fonts/FactorA-Regular.woff') format('woff'),
+                 url('./fonts/FactorA-Regular.ttf') format('truetype'),
+                 url('./fonts/FactorA-Regular.otf') format('opentype');
             font-weight: 400;
             font-style: normal;
             font-display: swap;
@@ -50,7 +46,9 @@
             src: local('Factor A Medium'),
                  local('FactorA-Medium'),
                  url('./fonts/FactorA-Medium.woff2') format('woff2'),
-                 url('./fonts/FactorA-Medium.ttf') format('truetype');
+                 url('./fonts/FactorA-Medium.woff') format('woff'),
+                 url('./fonts/FactorA-Medium.ttf') format('truetype'),
+                 url('./fonts/FactorA-Medium.otf') format('opentype');
             font-weight: 500 600;
             font-style: normal;
             font-display: swap;
@@ -60,670 +58,904 @@
             src: local('Factor A Bold'),
                  local('FactorA-Bold'),
                  url('./fonts/FactorA-Bold.woff2') format('woff2'),
-                 url('./fonts/FactorA-Bold.ttf') format('truetype');
-            font-weight: 700 800;
+                 url('./fonts/FactorA-Bold.woff') format('woff'),
+                 url('./fonts/FactorA-Bold.ttf') format('truetype'),
+                 url('./fonts/FactorA-Bold.otf') format('opentype');
+            font-weight: 700;
             font-style: normal;
             font-display: swap;
         }
 
         :root {
-            --bg-lilac: #DFD9FF;
-            --text-dark: #362F73;
-            --accent-purple: #6656F7;
-            --soft-purple: #ADA4FF;
-            --red-main: #FE5C57;
-            --red-highlight: #FF8A86;
-            --red-glow: #FFC5C3;
-            --red-base: #741E1B;
-            --yellow-main: #FFCF24;
-            --yellow-soft: #FFE16C;
+            --color-deep-purple: #362F73;
+            --color-brand-purple: #6656F7;
+            --color-soft-lilac: #ADA4FF;
+            --color-light-lilac: #DFD9FF;
+            --color-page-bg: #F6F5FF;
+            --color-yellow: #FFCF24;
+            --color-coral: #FE5C57;
         }
 
-        html, body {
-            font-family: 'Factor A', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-lilac);
-            color: var(--text-dark);
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Factor A', 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--color-page-bg);
+            color: #1F1B44;
             margin: 0;
             padding: 0;
-            overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             -webkit-tap-highlight-color: transparent;
         }
 
         .font-heading {
-            font-family: 'Oceanic Grotesk Condensed', 'Oswald', sans-serif;
-            letter-spacing: 0.02em;
+            font-family: 'Oceanic Grotesk Condensed', 'Sofia Sans Condensed', sans-serif;
+            font-weight: 900;
+            font-synthesis: none;
+            letter-spacing: 0.015em;
         }
 
-        /* Исключаем авто-зум на iOS при фокусе в поле ввода */
-        input[type="text"] {
+        input, button {
+            font-family: inherit;
+        }
+
+        /* Исключаем авто-зум на iOS при фокусе в поле email */
+        input[type="email"] {
             font-size: 16px;
         }
 
-        /* Темно-фиолетовая плашка для кобрендингового логотипа (контраст для белых логотипов) */
-        .brand-logo-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            max-width: 100%;
-            background-color: #362F73;
-            border-radius: 999px;
-            padding: 10px 20px;
-            box-shadow: 0 8px 20px rgba(54, 47, 115, 0.22);
-        }
-
-        .brand-logo {
-            display: block;
-            max-width: 100%;
-            height: 24px;
-            width: auto;
+        /* Адаптивные размеры для широкого кобрендингового логотипа */
+        .cobrand-logo {
+            max-width: min(340px, 90%);
+            height: 36px;
+            max-height: 40px;
             object-fit: contain;
-            user-select: none;
-            -webkit-user-select: none;
+            display: block;
+            margin: 0 auto 18px;
         }
-
         @media (min-width: 640px) {
-            .brand-logo-pill {
-                padding: 12px 26px;
-            }
-            .brand-logo {
-                height: 30px;
+            .cobrand-logo {
+                height: 40px;
             }
         }
 
-        /* 3D Аркадная красная кнопка */
-        .buzzer-stage {
+        /* Шапка и прижатый к нижнему краю паттерн с гребнями Гриши */
+        .hero {
             position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 14px;
+            overflow: hidden;
+            padding-bottom: 72px;
         }
-
-        /* Мягкое внешнее свечение и подставка */
-        .buzzer-ring {
-            position: relative;
-            width: 244px;
-            height: 244px;
-            border-radius: 9999px;
-            background: linear-gradient(180deg, #CFC6FF 0%, #B8AEFF 100%);
-            box-shadow:
-                0 16px 36px rgba(54, 47, 115, 0.18),
-                inset 0 4px 8px rgba(255, 255, 255, 0.65);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 14px;
-        }
-
         @media (min-width: 640px) {
-            .buzzer-ring {
-                width: 288px;
-                height: 288px;
-                padding: 16px;
+            .hero {
+                padding-bottom: 90px;
             }
         }
-
-        /* Неподвижная 3D-база кнопки */
-        .buzzer-base {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 9999px;
-            background: var(--red-base);
-            box-shadow:
-                0 14px 28px rgba(116, 30, 27, 0.42),
-                0 0 0 4px rgba(255, 197, 195, 0.5);
-        }
-
-        /* Подвижная крышка кнопки */
-        .buzzer-btn {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 9999px;
-            border: none;
-            outline: none;
-            cursor: pointer;
-            touch-action: manipulation;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-tap-highlight-color: transparent;
-
-            background: radial-gradient(circle at 35% 28%, var(--red-highlight) 0%, var(--red-main) 58%, #E4423D 100%);
-            box-shadow:
-                0 14px 0 var(--red-base),
-                0 22px 32px rgba(116, 30, 27, 0.38),
-                inset 0 8px 14px rgba(255, 255, 255, 0.35),
-                inset 0 -8px 14px rgba(116, 30, 27, 0.28);
-
-            transform: translateY(-10px);
-            transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1),
-                        box-shadow 0.08s cubic-bezier(0.2, 0.8, 0.2, 1),
-                        filter 0.15s ease;
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #FFFFFF;
-        }
-
-        /* Блик на верхней части кнопки */
-        .buzzer-btn::before {
-            content: "";
+        .hero-wave {
             position: absolute;
-            top: 10%;
-            left: 18%;
-            width: 64%;
-            height: 28%;
-            border-radius: 9999px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 44px;
             pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+            line-height: 0;
         }
 
-        /* Состояние физического нажатия и кулдауна */
-        .buzzer-btn:not(:disabled):active,
-        .buzzer-btn.is-pressed {
-            transform: translateY(2px);
-            box-shadow:
-                0 2px 0 var(--red-base),
-                0 6px 14px rgba(116, 30, 27, 0.35),
-                inset 0 4px 12px rgba(116, 30, 27, 0.35);
+        /* Подзаголовок в две строки */
+        .hero-subtitle {
+            position: relative;
+            z-index: 3;
+            font-size: clamp(13px, 3.6vw, 17px);
+            line-height: 1.45;
         }
 
-        .buzzer-btn.is-cooldown {
-            cursor: default;
-            background: radial-gradient(circle at 35% 28%, #FF9E9B 0%, #E5534E 60%, #C63B37 100%);
+        /* Мягкое мерцание декоративных звезд */
+        @keyframes pulseStar {
+            0%, 100% { opacity: 0.85; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.07); }
+        }
+        .star-sparkle {
+            animation: pulseStar 4s ease-in-out infinite;
+        }
+        .star-sparkle-delayed {
+            animation: pulseStar 5s ease-in-out 1.5s infinite;
         }
 
-        /* Волна-вспышка при нажатии */
-        @keyframes pulseRing {
-            0% {
-                transform: scale(0.95);
-                opacity: 0.85;
-            }
-            100% {
-                transform: scale(1.22);
-                opacity: 0;
-            }
-        }
-        .ripple-active {
-            animation: pulseRing 0.55s ease-out forwards;
+        /* Подсветка ошибки при валидации */
+        .card-error {
+            border-color: #FE5C57 !important;
+            box-shadow: 0 0 0 3px rgba(254, 92, 87, 0.18) !important;
         }
 
-        /* Тряска карточки при ошибке */
-        @keyframes shakeCard {
+        @keyframes shake {
             0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-6px); }
-            40%, 80% { transform: translateX(6px); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
         }
         .animate-shake {
-            animation: shakeCard 0.35s ease-in-out;
+            animation: shake 0.35s ease-in-out;
+        }
+
+        /* Кнопки выбора номинанта */
+        .nominee-btn {
+            transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .nominee-btn:not(:disabled):hover {
+            border-color: #6656F7;
+            background-color: #F7F6FF;
+            transform: translateY(-1px);
+        }
+        .nominee-btn.selected {
+            background-color: #6656F7;
+            border-color: #6656F7;
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px -4px rgba(102, 86, 247, 0.4);
+        }
+        .nominee-btn:disabled {
+            cursor: default;
+        }
+        .nominee-btn.locked-unselected {
+            opacity: 0.55;
+            background-color: #FAFAFF;
+            border-color: #EBE8FF;
         }
     </style>
 </head>
-<body class="min-h-[100dvh] flex flex-col justify-between relative selection:bg-[#6656F7] selection:text-white">
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#DFD9FF] selection:text-[#362F73]">
 
-    <!-- ВЕРХНИЙ ДЕКОРАТИВНЫЙ ПАТТЕРН: НЕРЕГУЛЯРНЫЙ РЯД ГРЕБНЕЙ (НАПРАВЛЕНЫ В ОДНУ СТОРОНУ) -->
-    <div class="w-full overflow-hidden leading-none pointer-events-none select-none z-0">
-        <svg class="w-full h-10 sm:h-14 block" viewBox="0 0 1200 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Задний слой гребней -->
-            <path d="M0,0 L1200,0 L1200,24 L1120,56 Q1106,61 1102,46 L1090,18 L995,62 Q982,68 978,52 L966,22 L880,50 Q868,55 864,41 L854,20 L755,64 Q742,70 738,54 L726,20 L635,52 Q623,57 619,43 L609,18 L505,63 Q492,69 488,53 L476,20 L385,50 Q373,55 369,41 L359,18 L255,62 Q242,68 238,52 L226,20 L135,54 Q123,59 119,45 L109,18 L22,56 Q10,61 6,46 L0,30 Z"
-                  fill="#6656F7" opacity="0.24"/>
-            <!-- Передний слой гребней -->
-            <path d="M0,0 L1200,0 L1200,16 L1145,42 Q1135,46 1131,34 L1122,12 L1035,48 Q1024,53 1020,40 L1010,14 L925,38 Q915,42 911,30 L902,12 L805,50 Q794,55 790,42 L780,14 L695,40 Q685,44 681,32 L672,12 L570,49 Q559,54 555,41 L545,14 L460,38 Q450,42 446,30 L437,12 L335,48 Q324,53 320,40 L310,14 L225,42 Q215,46 211,34 L202,12 L105,46 Q94,51 90,38 L80,14 L0,38 Z"
-                  fill="#ADA4FF" opacity="0.45"/>
+    <!-- HERO ШАПКА ПРЕМИИ «ФАБРИКА ЗВЕЗД» -->
+    <header class="hero bg-[#362F73] text-white pt-7 sm:pt-10 px-4">
+
+        <!-- Декоративные точечные звезды по бокам (на мобильных не перекрывают текст) -->
+        <svg class="star-sparkle absolute top-4 left-2.5 sm:top-8 sm:left-8 md:left-16 w-9 h-9 sm:w-16 sm:h-16 opacity-85 pointer-events-none" viewBox="0 0 64 64" fill="#FE5C57">
+            <circle cx="32" cy="32" r="3"/><circle cx="32" cy="24" r="2.6"/><circle cx="32" cy="17" r="2.1"/><circle cx="32" cy="11" r="1.6"/><circle cx="32" cy="6" r="1.1"/>
+            <circle cx="32" cy="40" r="2.6"/><circle cx="32" cy="47" r="2.1"/><circle cx="32" cy="53" r="1.6"/><circle cx="32" cy="58" r="1.1"/>
+            <circle cx="24" cy="32" r="2.6"/><circle cx="17" cy="32" r="2.1"/><circle cx="11" cy="32" r="1.6"/><circle cx="6" cy="32" r="1.1"/>
+            <circle cx="40" cy="32" r="2.6"/><circle cx="47" cy="32" r="2.1"/><circle cx="53" cy="32" r="1.6"/><circle cx="58" cy="32" r="1.1"/>
+            <circle cx="26" cy="26" r="2.1"/><circle cx="21" cy="21" r="1.4"/><circle cx="38" cy="26" r="2.1"/><circle cx="43" cy="21" r="1.4"/>
+            <circle cx="26" cy="38" r="2.1"/><circle cx="21" cy="43" r="1.4"/><circle cx="38" cy="38" r="2.1"/><circle cx="43" cy="43" r="1.4"/>
         </svg>
-    </div>
 
-    <!-- ОСНОВНОЙ ЦЕНТРАЛЬНЫЙ КОНТЕНТ -->
-    <main class="relative z-10 w-full max-w-md mx-auto px-4 py-2 sm:py-4 flex-grow flex flex-col items-center justify-center gap-4 sm:gap-6">
+        <svg class="star-sparkle-delayed hidden sm:block absolute bottom-12 left-6 md:left-20 w-16 h-16 md:w-20 md:h-20 opacity-90 pointer-events-none" viewBox="0 0 64 64" fill="#ADA4FF">
+            <circle cx="32" cy="32" r="3.2"/><circle cx="32" cy="24" r="2.7"/><circle cx="32" cy="17" r="2.2"/><circle cx="32" cy="10" r="1.6"/><circle cx="32" cy="5" r="1.1"/>
+            <circle cx="32" cy="40" r="2.7"/><circle cx="32" cy="47" r="2.2"/><circle cx="32" cy="54" r="1.6"/><circle cx="32" cy="59" r="1.1"/>
+            <circle cx="24" cy="32" r="2.7"/><circle cx="17" cy="32" r="2.2"/><circle cx="10" cy="32" r="1.6"/><circle cx="5" cy="32" r="1.1"/>
+            <circle cx="40" cy="32" r="2.7"/><circle cx="47" cy="32" r="2.2"/><circle cx="54" cy="32" r="1.6"/><circle cx="59" cy="32" r="1.1"/>
+            <circle cx="26" cy="26" r="2.2"/><circle cx="38" cy="26" r="2.2"/><circle cx="26" cy="38" r="2.2"/><circle cx="38" cy="38" r="2.2"/>
+        </svg>
 
-        <!-- СВЯЗКА ЛОГОТИПОВ В ТЕМНО-ФИОЛЕТОВОЙ ПЛАШКЕ -->
-        <header class="w-full flex justify-center">
-            <div class="brand-logo-pill">
-                <img
-                    src="./logo.png?v=2"
-                    alt="Учи.ру × Тетрика × ЯКласс"
-                    class="brand-logo"
-                    onerror="this.closest('.brand-logo-pill').style.display='none'"
-                />
-            </div>
-        </header>
+        <svg class="star-sparkle absolute top-4 right-2.5 sm:top-6 sm:right-10 md:right-24 w-9 h-9 sm:w-16 sm:h-16 opacity-95 pointer-events-none" viewBox="0 0 64 64" fill="#FFCF24">
+            <circle cx="32" cy="32" r="3"/><circle cx="32" cy="24" r="2.5"/><circle cx="32" cy="17" r="2"/><circle cx="32" cy="11" r="1.5"/>
+            <circle cx="32" cy="40" r="2.5"/><circle cx="32" cy="47" r="2"/><circle cx="32" cy="53" r="1.5"/>
+            <circle cx="24" cy="32" r="2.5"/><circle cx="17" cy="32" r="2"/><circle cx="11" cy="32" r="1.5"/>
+            <circle cx="40" cy="32" r="2.5"/><circle cx="47" cy="32" r="2"/><circle cx="53" cy="32" r="1.5"/>
+            <circle cx="26" cy="26" r="2"/><circle cx="38" cy="26" r="2"/><circle cx="26" cy="38" r="2"/><circle cx="38" cy="38" r="2"/>
+        </svg>
 
-        <!-- ВЕРХНЯЯ КАРТОЧКА: НАЗВАНИЕ КОМАНДЫ -->
-        <section id="teamCard" class="w-full bg-white rounded-[24px] p-5 shadow-[0_10px_30px_rgba(54,47,115,0.1)] border-2 border-transparent transition-all">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-                <label for="teamInput" class="font-heading text-xl sm:text-2xl font-bold uppercase tracking-wide text-[#362F73] leading-none">
-                    Название команды
-                </label>
-                <span id="teamLockBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FFE16C] text-[#362F73]">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+        <svg class="star-sparkle-delayed hidden md:block absolute bottom-10 right-16 w-16 h-16 opacity-85 pointer-events-none" viewBox="0 0 64 64" fill="#ADA4FF">
+            <circle cx="32" cy="32" r="3"/><circle cx="32" cy="24" r="2.5"/><circle cx="32" cy="17" r="2"/><circle cx="32" cy="11" r="1.5"/>
+            <circle cx="32" cy="40" r="2.5"/><circle cx="32" cy="47" r="2"/><circle cx="32" cy="53" r="1.5"/>
+            <circle cx="24" cy="32" r="2.5"/><circle cx="17" cy="32" r="2"/><circle cx="11" cy="32" r="1.5"/>
+            <circle cx="40" cy="32" r="2.5"/><circle cx="47" cy="32" r="2"/><circle cx="53" cy="32" r="1.5"/>
+            <circle cx="26" cy="26" r="2"/><circle cx="38" cy="26" r="2"/><circle cx="26" cy="38" r="2"/><circle cx="38" cy="38" r="2"/>
+        </svg>
+
+        <div class="max-w-3xl mx-auto text-center relative z-10 flex flex-col items-center">
+            <!-- Оригинальный кобрендинговый логотип -->
+            <img
+                id="brandLogoImg"
+                src="logo.png?v=3"
+                alt="Учи.ру х Тетрика х ЯКласс"
+                class="cobrand-logo select-none"
+                onerror="handleLogoError()"
+            />
+            <!-- Временная кнопка загрузки PNG (показывается только в песочнице предпросмотра, если файл logo.png не найден) -->
+            <label id="previewLogoUpload" class="hidden mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-dashed border-[#ADA4FF]/70 bg-white/10 text-xs text-[#DFD9FF] hover:bg-white/15 cursor-pointer transition-colors">
+                <span>Загрузить logo.png для предпросмотра</span>
+                <input id="previewLogoInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+            </label>
+
+            <!-- Главный заголовок в две строки с желтой звездочкой у буквы Д -->
+            <h1 class="font-heading uppercase text-white leading-[0.92] tracking-wide select-none">
+                <span class="block text-[3.5rem] sm:text-[5.2rem] md:text-[6.4rem]">ФАБРИКА</span>
+                <span class="relative inline-block text-[3.5rem] sm:text-[5.2rem] md:text-[6.4rem] mt-0.5">
+                    ЗВЕЗД
+                    <svg class="absolute -top-3 -right-4 sm:-top-5 sm:-right-7 w-8 h-8 sm:w-12 sm:h-12 text-[#FFCF24] drop-shadow-md transform rotate-12" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+                        <path d="M24 2L30.5 15.6L45.5 17.6L34.5 28.1L37.2 43L24 35.8L10.8 43L13.5 28.1L2.5 17.6L17.5 15.6L24 2Z"/>
                     </svg>
-                    Команда зафиксирована
                 </span>
-            </div>
+            </h1>
 
-            <div class="flex items-stretch gap-2">
-                <div class="relative flex-grow">
-                    <input
-                        id="teamInput"
-                        type="text"
-                        maxlength="50"
-                        autocomplete="off"
-                        placeholder="Введите название команды"
-                        class="w-full rounded-2xl border-2 border-[#DFD9FF] bg-[#F6F4FF] px-4 py-3 text-base font-bold text-[#362F73] placeholder-[#9A91CC] focus:outline-none focus:border-[#6656F7] focus:bg-white transition-colors"
-                    />
-                </div>
-                <button
-                    id="lockTeamBtn"
-                    type="button"
-                    class="flex-shrink-0 rounded-2xl bg-[#6656F7] hover:bg-[#5343E6] active:scale-95 text-white font-bold text-sm px-4 py-3 shadow-md shadow-[#6656F7]/30 transition-all cursor-pointer"
-                >
-                    Зафиксировать
-                </button>
-            </div>
-
-            <!-- Сообщение об ошибке валидации -->
-            <p id="teamError" class="hidden mt-2 text-xs font-bold text-[#FE5C57] flex items-center gap-1.5">
-                <span>●</span>
-                <span>Сначала введите название команды</span>
+            <!-- Подзаголовок строго в две отдельные строки -->
+            <p class="hero-subtitle mt-4 sm:mt-5 max-w-xl text-[#DFD9FF] font-medium text-center px-1">
+                <span class="block">Тотализатор корпоративной премии</span>
+                <span class="block">Угадай победителей во всех номинациях</span>
             </p>
-        </section>
+        </div>
 
-        <!-- ЦЕНТРАЛЬНАЯ БОЛЬШАЯ КРАСНАЯ КНОПКА -->
-        <div class="buzzer-stage">
-            <!-- Кольцо вспышки при нажатии -->
-            <div id="buzzerRipple" class="pointer-events-none absolute inset-2 rounded-full border-4 border-[#FFC5C3] opacity-0"></div>
+        <!-- Фирменный ломаный паттерн гребней Гриши (строго по нижнему краю на всю ширину) -->
+        <div class="hero-wave">
+            <svg class="w-full h-full block" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,60 L0,42 L75,10 Q86,5 90,18 L102,44 L195,8 Q206,3 210,17 L220,45 L305,16 Q315,12 319,24 L328,46 L430,6 Q442,2 446,16 L456,44 L545,14 Q556,10 560,22 L570,46 L675,7 Q687,2 691,16 L702,44 L795,15 Q806,11 810,23 L820,46 L925,6 Q937,2 941,16 L952,44 L1050,13 Q1061,9 1065,22 L1075,45 L1175,8 Q1187,3 1191,17 L1200,45 L1200,60 Z" fill="#6656F7" opacity="0.55"/>
+                <path d="M0,60 L0,48 L60,20 Q70,15 74,27 L82,50 L170,12 Q181,7 185,20 L194,50 L275,24 Q285,19 289,30 L296,50 L395,11 Q406,6 410,19 L420,50 L505,20 Q515,15 519,27 L527,50 L630,10 Q641,5 645,18 L655,50 L740,22 Q750,17 754,28 L762,50 L865,12 Q876,7 880,20 L890,50 L980,19 Q990,14 994,26 L1002,50 L1105,11 Q1116,6 1120,19 L1130,50 L1200,22 L1200,60 Z" fill="#F6F5FF"/>
+            </svg>
+        </div>
+    </header>
 
-            <div class="buzzer-ring">
-                <div class="buzzer-base">
-                    <button
-                        id="buzzerBtn"
-                        type="button"
-                        class="buzzer-btn"
-                        aria-label="Ответить"
-                    >
-                        <span id="buzzerMainText" class="font-heading font-bold uppercase tracking-wider text-4xl sm:text-5xl leading-none drop-shadow-[0_2px_4px_rgba(116,30,27,0.45)]">
-                            ОТВЕТИТЬ!
-                        </span>
-                        <span id="buzzerSubText" class="mt-1.5 text-xs sm:text-sm font-bold text-[#FFC5C3] uppercase tracking-widest">
-                            жми первым
-                        </span>
-                    </button>
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="flex-grow w-full max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-16">
+
+        <!-- ЛИПКИЙ ПРОГРЕСС-БАР -->
+        <div id="progressStickyBar" class="sticky top-3 z-30 mb-6 transition-all duration-200">
+            <div class="bg-white/95 backdrop-blur-md border border-[#DFD9FF] shadow-md rounded-2xl px-4 py-3 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5">
+                    <span id="progressBadgeIcon" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#DFD9FF] text-[#362F73] font-bold text-xs flex-shrink-0">★</span>
+                    <span class="text-xs sm:text-sm font-semibold text-[#362F73]">
+                        Выбрано: <span id="progressCountText" class="text-[#6656F7] font-bold">0 из 6</span>
+                    </span>
+                </div>
+                <div class="w-24 sm:w-44 h-2.5 bg-[#F6F5FF] rounded-full overflow-hidden border border-[#DFD9FF] flex-shrink-0">
+                    <div id="progressBarFill" class="h-full bg-[#6656F7] rounded-full transition-all duration-300" style="width: 0%;"></div>
                 </div>
             </div>
         </div>
 
-        <!-- БЛОК СТАТУСА И СЧЕТЧИКА -->
-        <section class="w-full flex flex-col items-center gap-2.5 text-center">
-            <!-- Текущий статус -->
-            <div id="statusPill" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-white/90 border border-[#ADA4FF]/50 shadow-sm text-sm sm:text-base font-bold text-[#362F73] min-h-[44px] transition-all">
-                <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-[#6656F7] flex-shrink-0"></span>
-                <span id="statusText">Готова к нажатию</span>
-            </div>
+        <div class="space-y-6">
+            <!-- БЛОК РАБОЧЕЙ ПОЧТЫ VK -->
+            <section id="emailCard" class="bg-white rounded-[24px] p-5 sm:p-7 shadow-sm border-2 border-transparent transition-all">
+                <div class="flex items-start justify-between gap-3 mb-2">
+                    <label for="emailInput" class="block font-heading uppercase text-2xl sm:text-3xl font-bold text-[#362F73]">
+                        РАБОЧАЯ ПОЧТА VK <span class="text-[#FE5C57]">*</span>
+                    </label>
+                    <span id="emailStatusBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#DFD9FF] text-[#362F73] flex-shrink-0">
+                        Обязательно
+                    </span>
+                </div>
+                <p class="text-xs sm:text-sm text-[#5A5482] mb-4 leading-relaxed">
+                    Пожалуйста, введите вашу рабочую почту VK
+                </p>
 
-            <!-- Бейдж последнего нажатия и счетчика -->
-            <div id="statsBadge" class="hidden inline-flex flex-wrap items-center justify-center gap-1.5 px-4 py-1.5 rounded-full bg-[#362F73]/10 text-xs font-bold text-[#362F73]">
-                <span id="statsText">Последнее нажатие: — • Всего нажатий: 0</span>
-            </div>
-        </section>
+                <div class="relative">
+                    <input
+                        type="email"
+                        id="emailInput"
+                        name="email"
+                        autocomplete="email"
+                        inputmode="email"
+                        placeholder="ivanov@vk.team"
+                        required
+                        class="w-full rounded-2xl border-2 border-[#DFD9FF] bg-[#F6F5FF]/70 px-4 py-3.5 sm:py-4 text-base text-[#1F1B44] placeholder-[#9B95C4] focus:outline-none focus:border-[#6656F7] focus:bg-white transition-colors"
+                    />
+                </div>
+
+                <!-- Короткая подсказка о мгновенной фиксации -->
+                <p id="emailHintCaption" class="mt-2.5 text-xs sm:text-sm text-[#5A5482]">
+                    Нажмите на выбранного номинанта — ваш прогноз зафиксируется сразу
+                </p>
+
+                <!-- Подпись после фиксации почты -->
+                <p id="emailLockedCaption" class="hidden mt-2.5 text-xs sm:text-sm font-semibold text-[#6656F7] flex items-center gap-1.5">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span>Почта зафиксирована для ваших прогнозов</span>
+                </p>
+
+                <!-- Подпись об ошибке валидации почты -->
+                <p id="emailError" class="hidden mt-2.5 text-xs sm:text-sm font-medium text-[#FE5C57] flex items-center gap-1.5">
+                    <span>●</span>
+                    <span id="emailErrorText">Сначала введите рабочую почту VK, чтобы сделать прогноз</span>
+                </p>
+            </section>
+
+            <!-- КОНТЕЙНЕР КАРТОЧЕК НОМИНАЦИЙ -->
+            <div id="nominationsContainer" class="space-y-6"></div>
+
+            <!-- ПРАЗДНИЧНЫЙ ФИНАЛЬНЫЙ БЛОК (ПОЯВЛЯЕТСЯ ПРИ 6 ИЗ 6) -->
+            <section id="allDoneBanner" class="hidden bg-[#362F73] text-white rounded-[24px] p-6 sm:p-8 shadow-lg text-center relative overflow-hidden">
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#6656F7] text-[#FFCF24] mb-3 shadow-md">
+                        <svg class="w-8 h-8" viewBox="0 0 48 48" fill="currentColor">
+                            <path d="M24 2L30.5 15.6L45.5 17.6L34.5 28.1L37.2 43L24 35.8L10.8 43L13.5 28.1L2.5 17.6L17.5 15.6L24 2Z"/>
+                        </svg>
+                    </div>
+                    <h2 class="font-heading uppercase text-3xl sm:text-4xl tracking-wide text-white mb-2">
+                        Все прогнозы приняты!
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#DFD9FF] font-medium max-w-md">
+                        Желаем удачи на премии
+                    </p>
+                </div>
+            </section>
+        </div>
 
     </main>
 
-    <!-- НИЖНИЙ ДЕКОРАТИВНЫЙ ПАТТЕРН: НЕРЕГУЛЯРНЫЙ РЯД ЧЕШУЕК (НАПРАВЛЕНЫ В ОДНУ СТОРОНУ) -->
-    <div class="w-full overflow-hidden leading-none pointer-events-none select-none z-0">
-        <svg class="w-full h-10 sm:h-14 block" viewBox="0 0 1200 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Задний слой чешуек -->
-            <path d="M0,70 L0,46 C24,10 82,8 96,44 C118,16 164,14 178,46 C206,6 276,6 292,44 C314,18 358,16 372,46 C400,8 468,8 484,44 C508,14 556,14 570,46 C600,6 672,6 688,44 C710,18 756,16 770,46 C798,8 868,8 884,44 C906,16 952,16 966,46 C996,6 1068,6 1084,44 C1108,16 1154,16 1168,46 C1182,24 1194,24 1200,38 L1200,70 Z"
-                  fill="#6656F7" opacity="0.25"/>
-            <!-- Передний слой чешуек -->
-            <path d="M0,70 L0,52 C18,22 68,20 80,50 C102,28 140,26 152,52 C178,18 238,18 252,50 C272,28 310,26 322,52 C348,20 408,20 422,50 C442,26 482,26 494,52 C520,18 582,18 596,50 C616,28 654,26 666,52 C692,20 752,20 766,50 C786,28 824,26 836,52 C862,18 922,18 936,50 C956,28 994,26 1006,52 C1032,20 1092,20 1106,50 C1126,26 1164,26 1176,52 C1186,34 1194,34 1200,44 L1200,70 Z"
-                  fill="#ADA4FF" opacity="0.45"/>
-        </svg>
-    </div>
+    <!-- ФУТЕР С ПАТТЕРНОМ ЧЕШУЕК ГРИШИ -->
+    <footer class="w-full mt-auto pt-4">
+        <div class="w-full overflow-hidden leading-none pointer-events-none">
+            <svg class="w-full h-6 sm:h-8 block" viewBox="0 0 1200 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,50 L0,36 C18,8 65,6 75,34 C92,14 130,12 142,35 C165,4 225,4 238,34 C255,16 292,15 304,36 C328,6 385,6 398,35 C418,12 458,12 470,35 C495,5 555,5 568,35 C586,15 625,14 636,36 C660,6 720,6 734,35 C752,14 790,14 802,36 C828,5 888,5 902,35 C920,14 958,14 970,36 C996,6 1055,6 1068,35 C1088,13 1126,13 1138,35 C1158,12 1188,12 1200,34 L1200,50 Z" fill="#DFD9FF"/>
+            </svg>
+        </div>
+        <div class="bg-[#DFD9FF] text-[#362F73] py-5 px-4 text-center text-xs sm:text-sm font-medium">
+            Учи.ру • Премия «Фабрика звезд» • 2026
+        </div>
+    </footer>
 
     <script>
         /* =====================================================================
-           КОНФИГУРАЦИЯ И СОСТОЯНИЕ
+           НАСТРОЙКИ ТОТАЛИЗАТОРА И СПИСОК НОМИНАЦИЙ
            ===================================================================== */
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxUEzAiGHMZpLPf2GXjNghyCT8tyiVfEWrbUbPYNMujR8y4OMQMMwKZaJRseiFU4abg/exec";
-        const STORAGE_KEY = "quiz_buzzer_v1_state";
-        const COOLDOWN_SECONDS = 3;
 
-        let state = {
-            team: "",
-            locked: false,
-            deviceId: "",
-            pressCount: 0,
-            lastTime: ""
-        };
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxSLzMoHFkINlG2Ch4mWWbt1lpKtq31EbGZ1UNQtzK_VbLiGUZMUoq_ZIDGQkdvms1f/exec";
+        const STORAGE_KEY = "fz_totalizator_v2_state";
 
-        let isCoolingDown = false;
-        let cooldownTimer = null;
-        let audioCtx = null;
-
-        // DOM-элементы
-        const teamCard = document.getElementById("teamCard");
-        const teamInput = document.getElementById("teamInput");
-        const lockTeamBtn = document.getElementById("lockTeamBtn");
-        const teamLockBadge = document.getElementById("teamLockBadge");
-        const teamError = document.getElementById("teamError");
-
-        const buzzerBtn = document.getElementById("buzzerBtn");
-        const buzzerMainText = document.getElementById("buzzerMainText");
-        const buzzerSubText = document.getElementById("buzzerSubText");
-        const buzzerRipple = document.getElementById("buzzerRipple");
-
-        const statusPill = document.getElementById("statusPill");
-        const statusDot = document.getElementById("statusDot");
-        const statusText = document.getElementById("statusText");
-        const statsBadge = document.getElementById("statsBadge");
-        const statsText = document.getElementById("statsText");
+        const NOMINATIONS = [
+            {
+                id: "neurohit",
+                title: "Нейрохит года",
+                desc: "За лучший проект или фичу, написанные «в соавторстве» с нейросетями и радикально улучшившие продукт или процессы.",
+                nominees: [
+                    "Витрина искусственных сессий",
+                    "ЛК 8-11 via Replit",
+                    "ОКК + Нейротренер ЯКласс",
+                    "Аналитический Ослик",
+                    "Агентная разработка в Учи.ру"
+                ]
+            },
+            {
+                id: "chart_leader",
+                title: "Лидер чартов",
+                desc: "За стабильный рост и лучшие показатели в рамках стратегии/кластера.",
+                nominees: [
+                    "«ТРЕНИРОВОЧНЫЕ НЕДЕЛИ ВПР И ГИА»",
+                    "Олимпиада «Безопасные дороги» - 2026",
+                    "САТУРНЫ УРАЛА",
+                    "Дошкольное направление Учи.ру",
+                    "Первые шаги Учи.ру",
+                    "Онлайн-конференция «Августовка Учи.ру 2026: Эпоха нейросетей: как найти подход к современным ученикам и родителям»",
+                    "Онлайн-школа Лектариум",
+                    "Овербукинг",
+                    "Мини-группы в Тетрике"
+                ]
+            },
+            {
+                id: "peoples_artist",
+                title: "Народный артист",
+                desc: "За умение чутко слышать боли пользователей и играть по их нотам: проект, который решил реальную проблему аудитории, улучшил пользовательский опыт и заслужил искреннюю любовь публики.",
+                nominees: [
+                    "Кубок открытий: математика, наука и технологии Учи.ру",
+                    "«Лектариум» в социальных сетях: школьники — медиа-партнеры",
+                    "Самоподбор преподавателя для занятий",
+                    "Мини-апп Учи.ру для родителя В МАКС",
+                    "Поддержка детей-инофонов от EdTech-кластера VK",
+                    "Проект «Независимая диагностика Учи.ру по школьным предметам» для школ Москвы (тренажер ВСОКО и МЦКО)",
+                    "«Школа без слез»: всероссийское родительская конференция Учи.ру в MAX",
+                    "Овербукинг",
+                    "Мини-группы в Тетрике"
+                ]
+            },
+            {
+                id: "debut",
+                title: "Дебют года",
+                desc: "За абсолютно новый продукт, формат или смелый эксперимент, который мощно ворвался в индустрию и открыл платформу для новых слушателей.",
+                nominees: [
+                    "Родительский контроль",
+                    "Подготовка к ОГЭ / ЕГЭ на Учи через GR продвижение",
+                    "Маркетплейс материалов ПкУ",
+                    "Маркетплейс кружков для ребенка",
+                    "Очень странное событие",
+                    "Смелый эксперимент с новой аудиторией молодых педагогов: год, который мы подарили тем, кто только начинает в профессии",
+                    "«СПОРТИКиада»: Святой Источник × Учи.ру",
+                    "Первый I уровень в EdTech-кластере VK: олимпиада ЯКласс",
+                    "Учи.Код",
+                    "MAX: развитие экосистемы цифровых коммуникаций Учи.ру"
+                ]
+            },
+            {
+                id: "spelis",
+                title: "Спелись!",
+                desc: "За лучший кроссовер года: проект, который состоялся благодаря идеальному объединению усилий и ресурсов абсолютно разных команд.",
+                nominees: [
+                    "Новая айдентика Учи.ру",
+                    "Мощное возрождение КПК: как мы пересобрали проект заново и «спелись» с вузами",
+                    "Нейротренер",
+                    "Мини-группы Тетрики: IT-школа и soft skills",
+                    "Марафон по программированию VK x Учи.ру"
+                ]
+            },
+            {
+                id: "backstage",
+                title: "Герои бэкстейджа",
+                desc: "За невидимую, но критически важную работу: умение на лету решать проблемы пользователей и автоматизировать рутину, сохраняя идеальную работу площадки.",
+                nominees: [
+                    "Автоматизация процесса бронирования командировок Учи и ЯКласс",
+                    "Надежность 6/7",
+                    "Грядка"
+                ]
+            }
+        ];
 
         /* =====================================================================
-           СКРЫТЫЙ СБРОС ДЛЯ ТЕСТИРОВАНИЯ (?reset=1)
+           ОБРАБОТКА ЛОГОТИПА (ТОЛЬКО ОРИГИНАЛЬНЫЙ PNG)
            ===================================================================== */
-        function checkResetParam() {
-            try {
-                const params = new URLSearchParams(window.location.search);
-                if (params.get("reset") === "1") {
-                    localStorage.removeItem(STORAGE_KEY);
-                    params.delete("reset");
-                    const cleanUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "") + window.location.hash;
-                    window.history.replaceState({}, document.title, cleanUrl);
-                }
-            } catch (e) {
-                // Игнорируем возможные ограничения history API
+        function handleLogoError() {
+            const img = document.getElementById("brandLogoImg");
+            const uploadBox = document.getElementById("previewLogoUpload");
+            if (img) img.style.display = "none";
+            // Показываем временную загрузку PNG только в песочнице/локальном предпросмотре
+            const isPreviewEnv = location.protocol === "file:" || location.protocol === "about:" || location.hostname === "" || location.hostname.includes("googleusercontent") || location.hostname.includes("localhost");
+            if (uploadBox && isPreviewEnv) {
+                uploadBox.classList.remove("hidden");
             }
         }
 
-        /* =====================================================================
-           РАБОТА С LOCALSTORAGE
-           ===================================================================== */
-        function generateDeviceId() {
-            return "dev_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 9);
+        const previewLogoInput = document.getElementById("previewLogoInput");
+        if (previewLogoInput) {
+            previewLogoInput.addEventListener("change", (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = document.getElementById("brandLogoImg");
+                    const uploadBox = document.getElementById("previewLogoUpload");
+                    if (img) {
+                        img.src = ev.target.result;
+                        img.style.display = "block";
+                    }
+                    if (uploadBox) uploadBox.classList.add("hidden");
+                };
+                reader.readAsDataURL(file);
+            });
         }
 
-        function loadState() {
+        /* =====================================================================
+           СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ХРАНИЛИЩЕ
+           ===================================================================== */
+
+        let savedState = {
+            email: "",
+            deviceId: "",
+            votes: {} // { [nominationId]: "Название проекта" }
+        };
+        const closedMap = {};  // { [nominationId]: true }
+        const loadingMap = {}; // { [nominationId]: "Название проекта" }
+
+        // DOM-элементы
+        const progressCountText = document.getElementById("progressCountText");
+        const progressBarFill = document.getElementById("progressBarFill");
+        const progressBadgeIcon = document.getElementById("progressBadgeIcon");
+        const emailCard = document.getElementById("emailCard");
+        const emailInput = document.getElementById("emailInput");
+        const emailStatusBadge = document.getElementById("emailStatusBadge");
+        const emailHintCaption = document.getElementById("emailHintCaption");
+        const emailLockedCaption = document.getElementById("emailLockedCaption");
+        const emailError = document.getElementById("emailError");
+        const emailErrorText = document.getElementById("emailErrorText");
+        const nominationsContainer = document.getElementById("nominationsContainer");
+        const allDoneBanner = document.getElementById("allDoneBanner");
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function generateDeviceId() {
+            return "dev_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+        }
+
+        function loadSavedState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (parsed && typeof parsed === "object") {
-                        state.team = typeof parsed.team === "string" ? parsed.team : "";
-                        state.locked = Boolean(parsed.locked && state.team.trim());
-                        state.deviceId = typeof parsed.deviceId === "string" ? parsed.deviceId : "";
-                        state.pressCount = Number.isFinite(parsed.pressCount) ? parsed.pressCount : 0;
-                        state.lastTime = typeof parsed.lastTime === "string" ? parsed.lastTime : "";
+                        savedState.email = typeof parsed.email === "string" ? parsed.email : "";
+                        savedState.deviceId = typeof parsed.deviceId === "string" ? parsed.deviceId : "";
+                        savedState.votes = (parsed.votes && typeof parsed.votes === "object") ? parsed.votes : {};
                     }
                 }
             } catch (e) {
-                // Игнорируем ошибки чтения
+                // Игнорируем ошибки чтения localStorage
             }
 
-            if (!state.deviceId) {
-                state.deviceId = generateDeviceId();
-                saveState();
+            if (!savedState.deviceId) {
+                savedState.deviceId = generateDeviceId();
+                persistSavedState();
             }
         }
 
-        function saveState() {
+        function persistSavedState() {
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
             } catch (e) {
-                // Игнорируем ошибки записи
+                // Игнорируем ошибки записи localStorage
             }
         }
 
-        /* =====================================================================
-           СИНТЕЗ ЗВУКА КНОПКИ (WEB AUDIO API) И ВИБРАЦИЯ
-           ===================================================================== */
-        function playBuzzerSound() {
-            try {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContextClass) return;
-
-                if (!audioCtx) {
-                    audioCtx = new AudioContextClass();
-                }
-                if (audioCtx.state === "suspended") {
-                    audioCtx.resume();
-                }
-
-                const now = audioCtx.currentTime;
-
-                // Приятный двойной аркадный «дзынь»
-                const osc1 = audioCtx.createOscillator();
-                const osc2 = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-
-                osc1.type = "triangle";
-                osc2.type = "sine";
-
-                osc1.frequency.setValueAtTime(587.33, now);       // D5
-                osc1.frequency.setValueAtTime(880.0, now + 0.07); // A5
-
-                osc2.frequency.setValueAtTime(1174.66, now);       // D6
-                osc2.frequency.setValueAtTime(1760.0, now + 0.07); // A6
-
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.exponentialRampToValueAtTime(0.28, now + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-
-                osc1.connect(gain);
-                osc2.connect(gain);
-                gain.connect(audioCtx.destination);
-
-                osc1.start(now);
-                osc2.start(now);
-                osc1.stop(now + 0.3);
-                osc2.stop(now + 0.3);
-            } catch (e) {
-                // Если браузер заблокировал звук — продолжаем без него
+        // Блокировка поля почты после первого успешно принятого прогноза
+        function syncEmailFieldUI() {
+            const hasAnyVote = Object.keys(savedState.votes).length > 0;
+            if (savedState.email && emailInput.value !== savedState.email) {
+                emailInput.value = savedState.email;
+            }
+            if (hasAnyVote && savedState.email) {
+                emailInput.readOnly = true;
+                emailInput.disabled = true;
+                emailInput.classList.add("bg-[#F1EFFF]", "text-[#362F73]", "font-semibold", "cursor-not-allowed");
+                emailInput.classList.remove("bg-[#F6F5FF]/70", "focus:bg-white");
+                emailStatusBadge.textContent = "Зафиксировано";
+                emailStatusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#6656F7] text-white flex-shrink-0";
+                emailHintCaption.classList.add("hidden");
+                emailLockedCaption.classList.remove("hidden");
+                emailError.classList.add("hidden");
+                emailCard.classList.remove("card-error");
             }
         }
 
-        function triggerHaptics() {
-            try {
-                if (navigator.vibrate) {
-                    navigator.vibrate(60);
-                }
-            } catch (e) {
-                // Вибрация не поддерживается
+        // Сохраняем черновик почты при каждом вводе
+        emailInput.addEventListener("input", () => {
+            if (!emailInput.readOnly && !emailInput.disabled) {
+                savedState.email = emailInput.value;
+                persistSavedState();
+                emailCard.classList.remove("card-error");
+                emailError.classList.add("hidden");
             }
-        }
+        });
 
-        /* =====================================================================
-           ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
-           ===================================================================== */
-        function syncTeamUI() {
-            teamInput.value = state.team;
+        // Обновление прогресс-бара и финальной карточки
+        function updateProgressUI() {
+            const total = NOMINATIONS.length;
+            const votedCount = Object.keys(savedState.votes).length;
+            const percent = Math.round((votedCount / total) * 100);
 
-            if (state.locked) {
-                teamInput.disabled = true;
-                teamInput.readOnly = true;
-                teamInput.classList.remove("bg-[#F6F4FF]", "border-[#DFD9FF]");
-                teamInput.classList.add("bg-[#DFD9FF]/50", "border-[#ADA4FF]", "text-[#362F73]", "cursor-not-allowed");
+            progressCountText.textContent = `${votedCount} из ${total}`;
+            progressBarFill.style.width = `${percent}%`;
 
-                lockTeamBtn.classList.add("hidden");
-                teamLockBadge.classList.remove("hidden");
-                teamError.classList.add("hidden");
-                teamCard.classList.remove("border-[#FE5C57]");
+            if (votedCount === total) {
+                progressBadgeIcon.className = "inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#FFCF24] text-[#362F73] font-bold text-xs flex-shrink-0";
+                progressBarFill.classList.remove("bg-[#6656F7]");
+                progressBarFill.classList.add("bg-[#362F73]");
+                allDoneBanner.classList.remove("hidden");
             } else {
-                teamInput.disabled = false;
-                teamInput.readOnly = false;
-                lockTeamBtn.classList.remove("hidden");
-                teamLockBadge.classList.add("hidden");
+                progressBadgeIcon.className = "inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#DFD9FF] text-[#362F73] font-bold text-xs flex-shrink-0";
+                progressBarFill.classList.add("bg-[#6656F7]");
+                progressBarFill.classList.remove("bg-[#362F73]");
+                allDoneBanner.classList.add("hidden");
             }
         }
 
-        function syncStatsUI() {
-            if (state.pressCount > 0) {
-                statsBadge.classList.remove("hidden");
-                const timeLabel = state.lastTime || "—";
-                statsText.textContent = `Последнее нажатие: ${timeLabel} • Всего нажатий: ${state.pressCount}`;
-            } else {
-                statsBadge.classList.add("hidden");
-            }
+        // Отрисовка всех 6 карточек номинаций
+        function renderNominations() {
+            nominationsContainer.innerHTML = "";
+
+            NOMINATIONS.forEach((nom, index) => {
+                const section = document.createElement("section");
+                section.id = `card_${nom.id}`;
+                section.className = "bg-white rounded-[24px] p-5 sm:p-7 shadow-sm border-2 border-transparent transition-all";
+
+                const nomineesHtml = nom.nominees.map((nomineeName, idx) => `
+                    <button
+                        type="button"
+                        data-nomination-id="${escapeHtml(nom.id)}"
+                        data-nominee-index="${idx}"
+                        role="radio"
+                        aria-checked="false"
+                        class="nominee-btn group w-full text-left rounded-2xl border-2 border-[#DFD9FF] bg-white px-4 py-3.5 sm:py-4 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6656F7]"
+                    >
+                        <span class="text-sm sm:text-base font-bold leading-snug break-words pr-1">
+                            ${escapeHtml(nomineeName)}
+                        </span>
+                        <span class="nominee-indicator flex-shrink-0 w-6 h-6 rounded-full border-2 border-[#ADA4FF] flex items-center justify-center transition-colors">
+                            <svg class="nominee-check hidden w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <svg class="nominee-spinner hidden animate-spin w-3.5 h-3.5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </span>
+                    </button>
+                `).join("");
+
+                section.innerHTML = `
+                    <div class="flex flex-wrap items-start justify-between gap-3 mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#362F73] text-[#FFCF24] font-heading text-base font-bold flex-shrink-0">
+                                0${index + 1}
+                            </span>
+                            <h2 class="font-heading uppercase text-2xl sm:text-3xl font-bold text-[#362F73] leading-tight">
+                                ${escapeHtml(nom.title)}
+                            </h2>
+                        </div>
+                        <span id="badge_${nom.id}" class="hidden inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold flex-shrink-0"></span>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-[#5A5482] leading-relaxed mb-5">
+                        ${escapeHtml(nom.desc)}
+                    </p>
+
+                    <div id="grid_${nom.id}" class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="${escapeHtml(nom.title)}">
+                        ${nomineesHtml}
+                    </div>
+
+                    <!-- Уведомление о статусе или ошибке внутри карточки -->
+                    <div id="notice_${nom.id}" class="hidden mt-4 rounded-xl px-4 py-3 text-xs sm:text-sm font-medium"></div>
+                `;
+
+                nominationsContainer.appendChild(section);
+                syncCardUI(nom.id);
+            });
         }
 
-        function setStatus(type, message) {
-            statusText.textContent = message;
-            statusPill.className = "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl shadow-sm text-sm sm:text-base font-bold min-h-[44px] transition-all border";
+        // Синхронизация визуального состояния конкретной карточки номинации
+        function syncCardUI(nominationId, customNotice) {
+            const nom = NOMINATIONS.find(n => n.id === nominationId);
+            if (!nom) return;
 
-            if (type === "ready") {
-                statusPill.classList.add("bg-white/90", "border-[#ADA4FF]/50", "text-[#362F73]");
-                statusDot.className = "w-2.5 h-2.5 rounded-full bg-[#6656F7] flex-shrink-0";
-            } else if (type === "sending") {
-                statusPill.classList.add("bg-white", "border-[#6656F7]", "text-[#6656F7]");
-                statusDot.className = "w-2.5 h-2.5 rounded-full bg-[#6656F7] animate-ping flex-shrink-0";
-            } else if (type === "success") {
-                statusPill.classList.add("bg-[#FFE16C]", "border-[#FFCF24]", "text-[#362F73]");
-                statusDot.className = "w-2.5 h-2.5 rounded-full bg-[#362F73] flex-shrink-0";
-            } else if (type === "error") {
-                statusPill.classList.add("bg-[#FFC5C3]", "border-[#FE5C57]", "text-[#741E1B]");
-                statusDot.className = "w-2.5 h-2.5 rounded-full bg-[#741E1B] flex-shrink-0";
-            }
-        }
+            const cardEl = document.getElementById(`card_${nominationId}`);
+            const badgeEl = document.getElementById(`badge_${nominationId}`);
+            const noticeEl = document.getElementById(`notice_${nominationId}`);
+            const allBtns = cardEl.querySelectorAll(".nominee-btn");
 
-        function showTeamError() {
-            teamError.classList.remove("hidden");
-            teamCard.classList.add("border-[#FE5C57]", "animate-shake");
-            setTimeout(() => teamCard.classList.remove("animate-shake"), 380);
-            teamInput.focus();
-        }
+            const savedChoice = savedState.votes[nominationId] || null;
+            const loadingChoice = loadingMap[nominationId] || null;
+            const isClosed = Boolean(closedMap[nominationId]);
 
-        function lockTeamName() {
-            const cleanName = teamInput.value.trim();
-            if (!cleanName) {
-                showTeamError();
-                return false;
-            }
-            state.team = cleanName;
-            state.locked = true;
-            saveState();
-            syncTeamUI();
-            return true;
-        }
+            allBtns.forEach(btn => {
+                const idx = parseInt(btn.getAttribute("data-nominee-index"), 10);
+                const name = nom.nominees[idx];
+                const isSelected = savedChoice === name;
+                const isLoadingThis = loadingChoice === name;
 
-        /* =====================================================================
-           ЛОГИКА КУЛДАУНА И ОТПРАВКИ СИГНАЛА
-           ===================================================================== */
-        function startCooldown() {
-            isCoolingDown = true;
-            buzzerBtn.disabled = true;
-            buzzerBtn.classList.add("is-pressed", "is-cooldown");
+                const indicator = btn.querySelector(".nominee-indicator");
+                const checkIcon = btn.querySelector(".nominee-check");
+                const spinnerIcon = btn.querySelector(".nominee-spinner");
 
-            let remaining = COOLDOWN_SECONDS;
-            buzzerMainText.textContent = `ПРИНЯТО! (${remaining})`;
-            buzzerSubText.textContent = "подождите";
+                btn.classList.remove("selected", "locked-unselected");
+                btn.setAttribute("aria-checked", isSelected ? "true" : "false");
+                indicator.classList.remove("border-white", "bg-[#362F73]", "bg-[#6656F7]");
+                indicator.classList.add("border-[#ADA4FF]");
+                checkIcon.classList.add("hidden");
+                spinnerIcon.classList.add("hidden");
 
-            clearInterval(cooldownTimer);
-            cooldownTimer = setInterval(() => {
-                remaining -= 1;
-                if (remaining > 0) {
-                    buzzerMainText.textContent = `ПРИНЯТО! (${remaining})`;
+                if (isLoadingThis) {
+                    btn.classList.add("selected");
+                    indicator.classList.remove("border-[#ADA4FF]");
+                    indicator.classList.add("border-white", "bg-[#362F73]");
+                    spinnerIcon.classList.remove("hidden");
+                    btn.disabled = true;
+                } else if (loadingChoice) {
+                    btn.disabled = true;
+                    btn.classList.add("locked-unselected");
+                } else if (isSelected) {
+                    btn.classList.add("selected");
+                    indicator.classList.remove("border-[#ADA4FF]");
+                    indicator.classList.add("border-white", "bg-[#362F73]");
+                    checkIcon.classList.remove("hidden");
+                    btn.disabled = true;
+                } else if (savedChoice || isClosed) {
+                    btn.disabled = true;
+                    btn.classList.add("locked-unselected");
                 } else {
-                    clearInterval(cooldownTimer);
-                    isCoolingDown = false;
-                    buzzerBtn.disabled = false;
-                    buzzerBtn.classList.remove("is-pressed", "is-cooldown");
-                    buzzerMainText.textContent = "ОТВЕТИТЬ!";
-                    buzzerSubText.textContent = "жми первым";
-                    setStatus("ready", "Готова к нажатию");
+                    btn.disabled = false;
                 }
-            }, 1000);
-        }
+            });
 
-        function triggerRipple() {
-            buzzerRipple.classList.remove("ripple-active");
-            void buzzerRipple.offsetWidth; // перезапуск анимации
-            buzzerRipple.classList.add("ripple-active");
-        }
+            // Бейдж и уведомление карточки
+            if (savedChoice) {
+                cardEl.classList.remove("card-error");
+                cardEl.classList.add("border-[#DFD9FF]");
 
-        async function handleBuzzerPress() {
-            if (isCoolingDown) return;
+                badgeEl.classList.remove("hidden");
+                badgeEl.textContent = "Прогноз принят";
+                badgeEl.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#6656F7] text-white flex-shrink-0";
 
-            // Если команда еще не зафиксирована — пробуем зафиксировать сейчас
-            if (!state.locked) {
-                const ok = lockTeamName();
-                if (!ok) return;
+                if (customNotice) {
+                    noticeEl.textContent = customNotice;
+                    noticeEl.className = "mt-4 rounded-xl bg-[#F6F5FF] border border-[#DFD9FF] px-4 py-3 text-xs sm:text-sm font-medium text-[#362F73]";
+                } else {
+                    noticeEl.classList.add("hidden");
+                }
+                return;
             }
 
-            // Мгновенный отклик: звук, вибрация, волна, 3-секундный кулдаун
-            playBuzzerSound();
-            triggerHaptics();
-            triggerRipple();
-            startCooldown();
-            setStatus("sending", "Отправляем сигнал...");
+            if (isClosed) {
+                cardEl.classList.remove("card-error");
+
+                badgeEl.classList.remove("hidden");
+                badgeEl.textContent = "Прием закрыт";
+                badgeEl.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#FFE8E7] text-[#FE5C57] flex-shrink-0";
+
+                noticeEl.textContent = "Прием прогнозов в этой номинации уже закрыт";
+                noticeEl.className = "mt-4 rounded-xl bg-[#FFE8E7]/70 border border-[#FE5C57]/40 px-4 py-3 text-xs sm:text-sm font-medium text-[#741E1B]";
+                return;
+            }
+
+            badgeEl.classList.add("hidden");
+            if (customNotice) {
+                noticeEl.textContent = customNotice;
+                noticeEl.className = "mt-4 rounded-xl bg-[#FFE8E7] border border-[#FE5C57]/60 px-4 py-3 text-xs sm:text-sm font-medium text-[#741E1B]";
+            } else {
+                noticeEl.classList.add("hidden");
+            }
+        }
+
+        // Отправка POST-запроса с ретраем до 3 попыток и случайной задержкой 400-1200 мс
+        async function postVoteWithRetry(payload, maxAttempts = 3) {
+            let lastError = null;
+
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+                try {
+                    const response = await fetch(GOOGLE_SCRIPT_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "text/plain;charset=utf-8"
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`Ошибка сервера (${response.status})`);
+                    }
+
+                    const rawText = await response.text();
+                    let data = null;
+                    try {
+                        data = JSON.parse(rawText);
+                    } catch (e) {
+                        throw new Error("Некорректный ответ сервера");
+                    }
+
+                    if (data && data.status === "busy") {
+                        throw new Error("Сервер занят обработкой очереди");
+                    }
+
+                    return data;
+                } catch (err) {
+                    lastError = err;
+                    if (attempt < maxAttempts) {
+                        const randomDelay = Math.floor(Math.random() * 800) + 400; // 400 - 1200 мс
+                        await sleep(randomDelay);
+                    }
+                }
+            }
+
+            throw lastError || new Error("Не удалось связаться с сервером");
+        }
+
+        // Голосование в один клик по карточке номинанта
+        nominationsContainer.addEventListener("click", async (event) => {
+            const nomineeBtn = event.target.closest(".nominee-btn");
+            if (!nomineeBtn || nomineeBtn.disabled) return;
+
+            const nominationId = nomineeBtn.getAttribute("data-nomination-id");
+            const nomineeIdx = parseInt(nomineeBtn.getAttribute("data-nominee-index"), 10);
+            const nom = NOMINATIONS.find(n => n.id === nominationId);
+            if (!nom || savedState.votes[nominationId] || closedMap[nominationId] || loadingMap[nominationId]) return;
+
+            const choice = nom.nominees[nomineeIdx];
+
+            // Валидация почты перед отправкой
+            const cleanEmail = emailInput.value.trim().toLowerCase();
+            if (!isValidEmail(cleanEmail)) {
+                emailCard.classList.add("card-error", "animate-shake");
+                setTimeout(() => emailCard.classList.remove("animate-shake"), 400);
+                emailErrorText.textContent = "Сначала введите рабочую почту VK, чтобы сделать прогноз";
+                emailError.classList.remove("hidden");
+
+                const y = emailCard.getBoundingClientRect().top + window.pageYOffset - 85;
+                window.scrollTo({ top: y, behavior: "smooth" });
+                emailInput.focus({ preventScroll: true });
+                return;
+            }
+
+            // Включаем состояние загрузки на нажатой карточке и блокируем остальные
+            loadingMap[nominationId] = choice;
+            syncCardUI(nominationId);
+
+            const payload = {
+                email: cleanEmail,
+                nominationId: nom.id,
+                nominationTitle: nom.title,
+                choice: choice,
+                deviceId: savedState.deviceId
+            };
 
             try {
-                const response = await fetch(SCRIPT_URL, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "text/plain;charset=utf-8"
-                    },
-                    body: JSON.stringify({
-                        team: state.team,
-                        deviceId: state.deviceId
-                    })
-                });
+                const result = await postVoteWithRetry(payload, 3);
+                const status = result && result.status;
+                delete loadingMap[nominationId];
 
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}`);
-                }
-
-                const rawText = await response.text();
-                const data = JSON.parse(rawText);
-
-                if (data && data.status === "ok") {
-                    const serverTime = data.time || "";
-                    state.pressCount += 1;
-                    state.lastTime = serverTime;
-                    saveState();
-                    syncStatsUI();
-                    setStatus("success", serverTime ? `Сигнал принят в ${serverTime}` : "Сигнал принят!");
+                if (status === "ok" || status === "success") {
+                    savedState.email = cleanEmail;
+                    savedState.votes[nominationId] = choice;
+                    persistSavedState();
+                    syncEmailFieldUI();
+                    syncCardUI(nominationId);
+                    updateProgressUI();
+                } else if (status === "closed") {
+                    closedMap[nominationId] = true;
+                    syncCardUI(nominationId);
+                    updateProgressUI();
+                } else if (status === "duplicate") {
+                    const prevChoice = (result && (result.previousChoice || result.choice)) ? String(result.previousChoice || result.choice) : choice;
+                    savedState.email = cleanEmail;
+                    savedState.votes[nominationId] = prevChoice;
+                    persistSavedState();
+                    syncEmailFieldUI();
+                    syncCardUI(nominationId, "Ваш прогноз в этой номинации уже был учтен ранее");
+                    updateProgressUI();
                 } else {
-                    throw new Error((data && data.message) || "Ошибка сервера");
+                    throw new Error((result && result.message) || "Не удалось сохранить прогноз");
                 }
             } catch (err) {
-                setStatus("error", "Нет связи с сервером. Попробуйте еще раз.");
+                delete loadingMap[nominationId];
+                syncCardUI(nominationId, "Не удалось отправить прогноз из-за высокой нагрузки или сбоя сети. Пожалуйста, нажмите на номинанта еще раз.");
+            }
+        });
+
+        // Фоновый GET-запрос для получения актуальных статусов открытых/закрытых номинаций
+        async function fetchNominationStatuses() {
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 7000);
+
+                const response = await fetch(`${GOOGLE_SCRIPT_URL}?action=status`, {
+                    method: "GET",
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+
+                if (!response.ok) return;
+                const data = await response.json();
+                const statusesObj = data && data.statuses;
+                const openStatusObj = (data && data.open) || (data && data.openMap);
+
+                if (data && data.status === "ok" && (statusesObj || openStatusObj)) {
+                    let hasChanges = false;
+                    NOMINATIONS.forEach(nom => {
+                        const isClosedFromServer =
+                            (statusesObj && statusesObj[nom.id] === "closed") ||
+                            (openStatusObj && openStatusObj[nom.id] === false);
+
+                        if (isClosedFromServer && !savedState.votes[nom.id]) {
+                            closedMap[nom.id] = true;
+                            syncCardUI(nom.id);
+                            hasChanges = true;
+                        }
+                    });
+                    if (hasChanges) {
+                        updateProgressUI();
+                    }
+                }
+            } catch (e) {
+                // Если GET не успел или не ответил — по умолчанию номинации остаются открытыми
             }
         }
 
-        /* =====================================================================
-           СОБЫТИЯ И ИНИЦИАЛИЗАЦИЯ
-           ===================================================================== */
-        teamInput.addEventListener("input", () => {
-            if (!state.locked) {
-                teamError.classList.add("hidden");
-                teamCard.classList.remove("border-[#FE5C57]");
-            }
-        });
-
-        teamInput.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" && !state.locked) {
-                e.preventDefault();
-                lockTeamName();
-            }
-        });
-
-        lockTeamBtn.addEventListener("click", () => {
-            if (!state.locked) {
-                lockTeamName();
-            }
-        });
-
-        buzzerBtn.addEventListener("click", handleBuzzerPress);
-
-        // Запуск
-        checkResetParam();
-        loadState();
-        syncTeamUI();
-        syncStatsUI();
+        // Инициализация
+        loadSavedState();
+        syncEmailFieldUI();
+        renderNominations();
+        updateProgressUI();
+        fetchNominationStatuses();
     </script>
 </body>
 </html>
